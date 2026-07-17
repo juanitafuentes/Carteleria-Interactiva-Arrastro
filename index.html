@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Arrastro — Laboratorio de afiches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header>
+    <div class="marca">
+      <span class="asterisco">
+        <svg viewBox="0 0 200 200"><g stroke="currentColor" stroke-width="20" stroke-linecap="square"><line x1="100" y1="20" x2="100" y2="105"/><line x1="35" y1="60" x2="165" y2="150"/><line x1="165" y1="60" x2="35" y2="150"/></g></svg>
+      </span>
+      <h1>Laboratorio de afiches<span>Armá tu propio Arrastro</span></h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn-chip" id="btnGalleryTop">Galería</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="stageWrap">
+      <canvas id="stage"></canvas>
+      <div id="hint">Tocá un objeto de abajo para agregarlo.<br>Arrastralo, giralo, agrandalo.<br><b>Armá tu propio afiche.</b></div>
+      <div id="selToolbar">
+        <div class="swatch" data-color="#000000" style="background:#000000"></div>
+        <div class="swatch" data-color="#EB589B" style="background:#EB589B"></div>
+        <div class="swatch" data-color="#FFE201" style="background:#FFE201"></div>
+        <div class="swatch" data-color="#FEFCEA" style="background:#FEFCEA"></div>
+        <div class="swatch" data-color="#FFFFFF" style="background:#FFFFFF"></div>
+        <button class="tool-btn" id="btnDuplicate" title="Duplicar">⧉</button>
+        <button class="tool-btn" id="btnFront" title="Traer al frente">⤒</button>
+        <button class="tool-btn" id="btnDelete" title="Borrar">✕</button>
+      </div>
+      <div id="bgPalette">
+        <div class="swatch" data-bg="#FEFCEA" style="background:#FEFCEA"></div>
+        <div class="swatch" data-bg="#EB589B" style="background:#EB589B"></div>
+        <div class="swatch" data-bg="#FFE201" style="background:#FFE201"></div>
+        <div class="swatch" data-bg="#000000" style="background:#000000"></div>
+        <div class="swatch" data-bg="#FFFFFF" style="background:#FFFFFF"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="tray"></div>
+
+  <div id="footerActions">
+    <button class="action-btn secondary" id="btnClear">Nueva composición</button>
+    <button class="action-btn primary" id="btnSave">Guardar / compartir</button>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<!-- ---------- SAVE MODAL ---------- -->
+<div class="modal-overlay" id="saveOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeSave">✕</button>
+    <h2>Tu afiche</h2>
+    <img class="preview" id="savePreview" alt="Tu composición">
+    <input type="text" id="titleInput" maxlength="60">
+    <button class="modal-btn yellow" id="btnRegenTitle">↻ Otro título</button>
+    <button class="modal-btn primary" id="btnShare">Compartir / enviar por mail</button>
+    <button class="modal-btn" id="btnPrint">Imprimir</button>
+    <button class="modal-btn" id="btnDownload">Descargar imagen</button>
+    <button class="modal-btn" id="btnAddGallery">Guardar en la galería</button>
+  </div>
+</div>
+
+<!-- ---------- GALLERY MODAL ---------- -->
+<div class="modal-overlay" id="galleryOverlay">
+  <div class="modal">
+    <button class="modal-close" id="closeGallery">✕</button>
+    <h2>Galería</h2>
+    <div id="galleryEmpty">Todavía no hay composiciones guardadas en este iPad.</div>
+    <div id="galleryGrid"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
